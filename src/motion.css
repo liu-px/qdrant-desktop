@@ -1,0 +1,111 @@
+.collection-tab-indicator { display: none; }
+
+/* 在操作提交后播放动效。减少动态效果时直接显示 styles.css 中的最终状态。 */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --motion-quick: 110ms;
+    --motion-enter: 170ms;
+    --motion-ease: cubic-bezier(.2, .75, .25, 1);
+  }
+
+  /* 换页只改变内容透明度，侧栏宽度、表格行高和滚动容器始终由布局决定。 */
+  .workspace-entering { animation: workspace-enter var(--motion-enter) var(--motion-ease); }
+  @keyframes workspace-enter { from { opacity: .72; } to { opacity: 1; } }
+
+  :root, .sidebar, .statusbar, .theme-option, .operation-card, .analysis-card,
+  .table-scroll, .query-card, button, input, textarea, select {
+    transition-property: background-color, color, border-color;
+    transition-duration: var(--motion-quick);
+    transition-timing-function: ease-out;
+  }
+
+  .tools .side-item[aria-current="true"]::before,
+  .collection-toolbar .tabs button[aria-current="true"]::after {
+    animation: selection-mark var(--motion-enter) var(--motion-ease);
+  }
+  @keyframes selection-mark { from { opacity: .3; scale: .7; } to { opacity: 1; scale: 1; } }
+  /* 下划线只在页签区域内滑动。浏览器依照当前按钮的实际宽度定位，也适应中英文切换。 */
+  @supports (left: anchor(--active-query-tab left)) and (anchor-scope: --active-query-tab) {
+    .collection-toolbar .tabs { position: relative; anchor-scope: --active-query-tab; }
+    .collection-toolbar .tabs button[aria-current="true"] { anchor-name: --active-query-tab; }
+    .collection-toolbar .tabs button[aria-current="true"]::after { content: none; }
+    .collection-tab-indicator {
+      display: block;
+      position: absolute;
+      position-anchor: --active-query-tab;
+      left: calc(anchor(left) + 8px);
+      right: calc(anchor(right) + 8px);
+      top: calc(anchor(bottom) + var(--tab-mark-end) - 2px);
+      height: 2px;
+      pointer-events: none;
+      background: var(--accent);
+      transition: left var(--motion-enter) var(--motion-ease), right var(--motion-enter) var(--motion-ease);
+    }
+  }
+  .product-name, .tools .side-item > span, .resource-value {
+    animation: navigation-label var(--motion-enter) var(--motion-ease);
+  }
+  @keyframes navigation-label { from { opacity: .5; translate: -3px 0; } to { opacity: 1; translate: 0; } }
+
+  .memory-toggle svg:last-child, .home-indexes > summary svg:last-child, select::picker-icon {
+    transition: transform var(--motion-enter) var(--motion-ease);
+  }
+  #home-memory-report:not([hidden]), .home-indexes[open] > .index-manager {
+    animation: workspace-enter var(--motion-enter) var(--motion-ease);
+  }
+
+  /* 浮层进入和退出顶层时保留原生 Escape、焦点和点击外部关闭行为。 */
+  @supports (transition-behavior: allow-discrete) {
+    :is(.sidebar-group > [popover], .help-popover, .plot-zoom-overlay) {
+      opacity: 0;
+      translate: 0 3px;
+      pointer-events: none;
+      transition: opacity var(--motion-quick) ease-in, translate var(--motion-quick) ease-in,
+        display var(--motion-quick) allow-discrete, overlay var(--motion-quick) allow-discrete;
+    }
+    .sidebar-group > :popover-open, .help-popover:popover-open, .plot-zoom-overlay:not([hidden]) {
+      opacity: 1;
+      translate: 0;
+      pointer-events: auto;
+      transition-duration: var(--motion-enter);
+      transition-timing-function: var(--motion-ease);
+    }
+    @starting-style {
+      .sidebar-group > :popover-open, .help-popover:popover-open, .plot-zoom-overlay:not([hidden]) {
+        opacity: 0;
+        translate: 0 3px;
+      }
+    }
+    /* 退出期间仍按原来的纵向布局绘制，避免弹层子项在末帧重排。 */
+    .sidebar-group > [popover] { flex-direction: column; gap: 6px; }
+
+    @supports (appearance: base-select) and selector(select::picker(select)) {
+      select::picker(select) {
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity var(--motion-quick) ease-in,
+          display var(--motion-quick) allow-discrete, overlay var(--motion-quick) allow-discrete;
+      }
+      select:open::picker(select) {
+        opacity: 1;
+        pointer-events: auto;
+        transition-duration: var(--motion-enter);
+        transition-timing-function: var(--motion-ease);
+      }
+      @starting-style { select:open::picker(select) { opacity: 0; } }
+    }
+  }
+
+  dialog:modal { animation: modal-enter var(--motion-enter) var(--motion-ease); }
+  dialog:modal::backdrop { animation: backdrop-enter var(--motion-enter) ease-out; }
+  @keyframes modal-enter { from { opacity: .55; translate: 0 5px; } to { opacity: 1; translate: 0; } }
+  @keyframes backdrop-enter { from { opacity: 0; } to { opacity: 1; } }
+
+  /* 短请求在延迟内完成时不播放旋转；减少动态效果时保留加载图标和无障碍状态。 */
+  button[aria-busy="true"] > :is(.lucide-loader-circle, .lucide-refresh-cw) {
+    animation: request-turn 900ms linear 180ms infinite;
+  }
+  @keyframes request-turn { to { rotate: 1turn; } }
+  .switch-pending { animation: pending-enter 140ms ease-out 160ms backwards; }
+  @keyframes pending-enter { from { opacity: 0; } to { opacity: 1; } }
+}

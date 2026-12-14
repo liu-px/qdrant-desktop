@@ -1,0 +1,23 @@
+[package]
+name = "qdrant-core"
+version = "0.1.0"
+license = "Apache-2.0"
+edition = "2024"
+
+[dependencies]
+arrow-array = "60.2"
+arrow-json = "60.2"
+arrow-schema = "60.2"
+csv = "1"
+jsonschema = { version = "0.63", default-features = false, features = ["arbitrary-precision"] }
+parquet = { version = "60.2", default-features = false, features = ["arrow", "snap", "zstd", "flate2-rust_backened", "lz4"] }
+qdrant-client = "=1.20.0"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "http2", "multipart", "stream"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["arbitrary_precision"] }
+tempfile = "3"
+tokio = { version = "1", features = ["fs", "io-util", "macros", "rt-multi-thread", "sync", "time"] }
+tokio-util = { version = "0.7", features = ["io"] }
+tonic = { version = "0.14", default-features = false }
+uuid = { version = "1", features = ["serde"] }
+url = "2"

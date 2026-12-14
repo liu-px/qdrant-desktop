@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Qdrant Desktop",
+  "version": "0.1.0",
+  "identifier": "app.qdrant-desktop.workbench",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [{ "title": "Qdrant Desktop", "decorations": false, "width": 1280, "height": 820, "minWidth": 780, "minHeight": 560 }],
+    "security": { "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' ipc: http://ipc.localhost; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; img-src 'self' data: http: https:" }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/icon.png", "icons/icon.ico"],
+    "windows": { "nsis": {
+      "languages": ["English", "SimpChinese"], "displayLanguageSelector": true,
+      "installerIcon": "icons/icon.ico", "uninstallerIcon": "icons/icon.ico"
+    } }
+  }
+}

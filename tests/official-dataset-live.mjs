@@ -1,0 +1,20 @@
+import { writeFile, mkdir } from "node:fs/promises";
+
+const endpoint = process.env.QDRANT_ALIGNMENT_URL;
+if (!endpoint) throw new Error("Set QDRANT_ALIGNMENT_URL to an isolated Qdrant test instance");
+const manifest = await (await fetch("https://snapshots.qdrant.io/manifest-v1.20.0.json")).json();
+const dataset = manifest.find((item) => item.name === "Qdrant Documentation");
+if (!dataset) throw new Error("Official documentation dataset is missing");
+const collection = "alignment_official_docs_" + crypto.randomUUID().slice(0, 8);
+const started = performance.now();
+const result = await fetch(`${endpoint}/collections/${collection}/snapshots/recover?wait=true`, { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify({ location: `https://snapshots.qdrant.io/${dataset.file_name}`, priority: "snapshot" }) });
+const body = await result.text();
+if (!result.ok) throw new Error(`Official snapshot import: ${result.status} ${body}`);
+const count = await (await fetch(`${endpoint}/collections/${collection}/points/count`, { method: "POST", headers: { "content-type": "application/json" }, body: '{"exact":true}' })).json();
+if (count.result.count !== dataset.vector_count) throw new Error(`Expected ${dataset.vector_count} points, got ${count.result.count}`);
+const query = await (await fetch(`${endpoint}/collections/${collection}/points/scroll`, { method: "POST", headers: { "content-type": "application/json" }, body: '{"limit":1,"with_payload":true,"with_vector":false}' })).json();
+if (!query.result.points.length) throw new Error("Imported collection has no browsable points");
+const report = { collection, dataset: dataset.name, file: dataset.file_name, points: count.result.count, elapsedMs: performance.now() - started, response: JSON.parse(body), sampleId: query.result.points[0].id };
+await mkdir("tests/artifacts/alignment", { recursive: true });
+await writeFile("tests/artifacts/alignment/official-dataset-report.json", JSON.stringify(report, null, 2));
+console.log(JSON.stringify(report, null, 2));

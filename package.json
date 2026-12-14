@@ -1,0 +1,37 @@
+{
+  "name": "qdrant-desktop",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run check:i18n && tsc --noEmit && vite build",
+    "test": "node --test \"tests/*.test.ts\"",
+    "check:i18n": "node --input-type=module -e \"import { validateTranslations } from './src/i18n.ts'; validateTranslations()\"",
+    "tauri": "tauri",
+    "test:filters": "node --test tests/filter-model.test.ts",
+    "test:vectors": "node --test tests/vector-preview.test.ts",
+    "test:api-examples": "node --test tests/api-examples.test.ts",
+    "test:alignment": "node --test tests/alignment-models.test.ts tests/graph-projection.test.ts tests/tutorials-live.test.ts"
+  },
+  "dependencies": {
+    "@qdrant/graph-layout-wasm": "file:vendor/graph-layout-wasm-0.2.0.tgz",
+    "@saehrimnir/druidjs": "0.10.0",
+    "@tauri-apps/api": "2.12.5",
+    "d3-force": "3.0.1",
+    "lossless-json": "4.3.4",
+    "lucide-react": "1.79.0",
+    "monaco-editor": "0.58.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.12.6",
+    "@types/d3-force": "3.0.10",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.0.2",
+    "vite": "8.3.8"
+  }
+}

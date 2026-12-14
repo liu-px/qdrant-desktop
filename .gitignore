@@ -1,0 +1,32 @@
+# Dependencies and build outputs
+/node_modules/
+/dist/
+/target/
+/src-tauri/target/
+/src-tauri/gen/
+/release/
+
+# Local verification, WebView profiles and test output
+/.local/
+/qd-ui-debug-*/
+/qdrant-shell-test-*/
+/tests/artifacts/
+*.log
+
+# Files created when the desktop data folder is inside a checkout
+connections.json
+preferences.json
+data-directory.json
+storage.lock
+
+# Developer settings and credentials
+.env*
+!.env.example
+.vscode/
+.idea/
+.vs/
+.DS_Store
+Thumbs.db
+*.pfx
+*.p12
+*.key

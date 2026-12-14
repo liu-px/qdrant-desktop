@@ -1,0 +1,34 @@
+{
+  "callsPerRun": 512,
+  "concurrency": 8,
+  "desktopCore": {
+    "failures": 0,
+    "p50Ms": 10.292361999999999,
+    "p95Ms": 17.041499,
+    "p99Ms": 19.645948,
+    "qps": 735.5311963202295
+  },
+  "desktopCoreDuringImport": {
+    "failures": 0,
+    "p50Ms": 9.796785,
+    "p95Ms": 17.367039000000002,
+    "p99Ms": 22.602457,
+    "qps": 751.586248834133
+  },
+  "dimensions": 8,
+  "firstDataPageMs": 1.3237990000000002,
+  "importPointsPerSecond": 38939.911183231474,
+  "importSeconds": 25.680592729,
+  "overlapImported": 100000,
+  "peakProcessKiB": 11480,
+  "points": 1000000,
+  "sdk": {
+    "failures": 0,
+    "p50Ms": 11.93368,
+    "p95Ms": 19.606769,
+    "p99Ms": 24.887347000000002,
+    "qps": 635.838135788554
+  },
+  "searchMode": "HNSW disabled / exact scan",
+  "server": "1.20.2"
+}
