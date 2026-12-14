@@ -10,7 +10,7 @@ Qdrant Desktop 是面向 Windows 的社区桌面客户端，支持简体中文�
 
 ## 安装与启动
 
-- **使用安装包**：在仓库的 **Releases** 中选择带 Windows x64 安装包的版本，下载 `*-setup.exe` 并运行。首次发布安装包前，可按下方步骤从源码启动。
+- **使用安装包**：打开 [GitHub Releases](https://github.com/liu-px/qdrant-desktop/releases)，在版本的 **Assets** 中下载 Windows x64 的 `*-setup.exe` 并运行。
 - **从源码启动**：在 Windows x64 上准备 Node.js 26、Rust MSVC 工具链（项目验证版本为 1.100.0）、Visual Studio C++ Build Tools 的「使用 C++ 的桌面开发」工作负载、Windows SDK 和 WebView2 Runtime。[Tauri 环境配置](https://v2.tauri.app/start/prerequisites/)
 
 克隆或下载本仓库，在包含 `package.json` 的目录运行：

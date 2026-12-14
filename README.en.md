@@ -10,7 +10,7 @@ The **Rust client core** connects to Qdrant, executes database requests and hand
 
 ## Install and start
 
-- **Windows installer.** In this repository’s **Releases**, choose a version with a Windows x64 installer, download `*-setup.exe` and run it. Until an installer is published, use the source instructions below.
+- **Windows installer.** Open [GitHub Releases](https://github.com/liu-px/qdrant-desktop/releases), download the Windows x64 `*-setup.exe` from the release's **Assets**, and run it.
 - **Run from source.** On Windows x64, install Node.js 26, the Rust MSVC toolchain (the project has used 1.100.0), Visual Studio C++ Build Tools with the **Desktop development with C++** workload and Windows SDK, and the WebView2 Runtime. [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/)
 
 Clone or download the repository and run these commands in the directory containing `package.json`.

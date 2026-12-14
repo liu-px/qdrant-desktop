@@ -1,0 +1,57 @@
+name: Windows installer
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  installer:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    env:
+      CARGO_TARGET_DIR: ${{ github.workspace }}/target
+      RUSTUP_TOOLCHAIN: '1.100.0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+          cache: npm
+      - name: Install build dependencies
+        run: |
+          rustup toolchain install 1.100.0 --profile minimal
+          rustup target add x86_64-pc-windows-msvc
+          npm ci
+      - name: Build Windows x64 NSIS installer
+        run: npm run tauri -- build --ci --no-sign --target x86_64-pc-windows-msvc --bundles nsis -- --locked
+      - name: Smoke test installer
+        shell: pwsh
+        run: |
+          $installers = @(Get-ChildItem target/x86_64-pc-windows-msvc/release/bundle/nsis -Filter '*-setup.exe' -File)
+          if ($installers.Count -ne 1) { throw "Expected one NSIS installer, got $($installers.Count)." }
+          $installDir = Join-Path $env:RUNNER_TEMP 'qdrant-desktop-install'
+          $setup = Start-Process -FilePath $installers[0].FullName -ArgumentList "/S", "/D=$installDir" -WindowStyle Hidden -Wait -PassThru
+          if ($setup.ExitCode -ne 0) { throw "Installer exited with code $($setup.ExitCode)." }
+
+          $appPath = Join-Path $installDir 'qdrant-desktop.exe'
+          $preferences = Join-Path $env:APPDATA 'app.qdrant-desktop.workbench/preferences.json'
+          $app = Start-Process -FilePath $appPath -WindowStyle Hidden -PassThru
+          try {
+            $deadline = (Get-Date).AddSeconds(60)
+            while ((Get-Date) -lt $deadline -and -not $app.HasExited -and -not (Test-Path -LiteralPath $preferences)) {
+              Start-Sleep -Seconds 1
+              $app.Refresh()
+            }
+            if ($app.HasExited -or -not (Test-Path -LiteralPath $preferences)) {
+              throw 'The installed application did not initialize its preferences through the desktop interface.'
+            }
+            Get-Content -LiteralPath $preferences -Raw | ConvertFrom-Json -ErrorAction Stop | Out-Null
+          } finally {
+            if (-not $app.HasExited) { Stop-Process -Id $app.Id }
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qdrant-desktop-windows-x64
+          path: target/x86_64-pc-windows-msvc/release/bundle/nsis/*-setup.exe
+          if-no-files-found: error
