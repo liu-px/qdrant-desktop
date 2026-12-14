@@ -2,7 +2,9 @@
 
 [简体中文](README.md) · English
 
-Qdrant Desktop is a community-built Windows client for Qdrant. Connect to a local, self-hosted or cloud database to browse points, inspect payloads and vectors, run similarity searches and explore their results on a vector map or neighbor graph. Built with Rust, Tauri and React, the interface is available in English and Simplified Chinese.
+Qdrant Desktop is a community-built Windows client for Qdrant, available in English and Simplified Chinese. Connect to a local, self-hosted or cloud database to browse points, inspect payloads and vectors, run similarity searches and explore their results on a vector map or neighbor graph.
+
+The **Rust client core** connects to Qdrant, executes database requests and handles imports, exports and snapshots. The **TypeScript and React interface** provides the data tables, query editor and vector visualizations. Tauri hosts the interface in a Windows desktop window and lets it call Rust through desktop commands.
 
 ![Workspace details in Chinese showing the collection size, vector configuration and connection status](docs/images/workspace.png)
 

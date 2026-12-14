@@ -2,7 +2,9 @@
 
 简体中文 · [English](README.en.md)
 
-Qdrant Desktop 是面向 Windows 的社区桌面客户端。连接本地、自建或云端的 Qdrant 后，你可以像浏览表格一样查看 Point、Payload 和向量，运行相似度查询，再用分布图或近邻图探索结果。客户端使用 Rust、Tauri 和 React，支持简体中文和英语。
+Qdrant Desktop 是面向 Windows 的社区桌面客户端，支持简体中文和英语。连接本地、自建或云端的 Qdrant 后，你可以像浏览表格一样查看 Point、Payload 和向量，运行相似度查询，再用分布图或近邻图探索结果。
+
+**Rust 编写的客户端核心**负责连接 Qdrant、执行数据库请求、导入导出和快照操作。**TypeScript 和 React 编写的界面**提供数据表格、查询编辑器和向量可视化。Tauri 将两者集成为 Windows 桌面应用，界面通过 Tauri 命令调用 Rust。
 
 ![工作区详情示例，左侧切换连接和集合，右侧显示集合规模、向量配置和连接状态](docs/images/workspace.png)
 
